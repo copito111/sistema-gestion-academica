@@ -20,8 +20,3 @@ class Aprendiz(Persona):
             f"{self.obtener_rol()} {self.nombre} | Documento {self.documento} | "
             f"Edad {self.edad} | Contacto {self.__contacto}"
         )
-
-
-
-
-
