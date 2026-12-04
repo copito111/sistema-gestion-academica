@@ -286,3 +286,137 @@ class SistemaGestionAcademicaAPITests(APITestCase):
         self.assertEqual(str(_normalizar_nota(Decimal("0.000000000000000000000000000000"))), "0")
         self.assertEqual(str(_normalizar_nota(Decimal("5.000000000000000000000000000000"))), "5")
         self.assertEqual(str(_normalizar_nota(Decimal("4.250000000000000000000000000000"))), "4.25")
+
+    def test_aprendices_cursos_y_listados_completos(self):
+        self._crear_datos_base()
+
+        # Listados completos de profesores, aprendices y cursos
+        self.assertEqual(len(self.client.get("/api/profesores/").data), 1)
+        self.assertEqual(len(self.client.get("/api/aprendices/").data), 1)
+        self.assertEqual(len(self.client.get("/api/cursos/").data), 1)
+
+        # Código duplicado de profesor con distinto documento -> 400
+        dup_cod = self.client.post(
+            "/api/profesores/",
+            {
+                "nombre": "Carlos",
+                "documento": "010",
+                "edad": 40,
+                "profesion": "Docente",
+                "codigo": "P01",
+                "especialidad": "SQL",
+            },
+        )
+        self.assertEqual(dup_cod.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Detalle, duplicado y error de aprendiz
+        self.assertEqual(self.client.get("/api/aprendices/002/").data["contacto"], "mateo@example.com")
+        self.assertEqual(self.client.get("/api/aprendices/999/").status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(
+            self.client.post(
+                "/api/aprendices/",
+                {"nombre": "Mateo", "documento": "002", "edad": 20, "contacto": "x@x.com"},
+            ).status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
+        self.assertEqual(
+            self.client.post(
+                "/api/aprendices/",
+                {"nombre": "SinEdad", "documento": "020", "edad": 0, "contacto": "x@x.com"},
+            ).status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
+
+        # Detalle, duplicado, modalidad inválida y profesor inexistente en cursos
+        self.assertEqual(self.client.get("/api/cursos/C01/").data["modalidad_nombre"], "Formación titulada")
+        self.assertEqual(self.client.get("/api/cursos/C99/").status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(
+            self.client.post(
+                "/api/cursos/",
+                {
+                    "codigo": "C02",
+                    "nombre": "Invalido",
+                    "descripcion": "Desc",
+                    "horas": 10,
+                    "modalidad": "9",
+                    "documento_profesor": "001",
+                },
+            ).status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
+        self.assertEqual(
+            self.client.post(
+                "/api/cursos/",
+                {
+                    "codigo": "C02",
+                    "nombre": "SinProf",
+                    "descripcion": "Desc",
+                    "horas": 10,
+                    "modalidad": "1",
+                    "documento_profesor": "999",
+                },
+            ).status_code,
+            status.HTTP_404_NOT_FOUND,
+        )
+
+    def test_inscripciones_pendiente_y_rechazos_de_notas(self):
+        self._crear_datos_base()
+        self.client.post("/api/inscripciones/", {"documento_aprendiz": "002", "codigo_curso": "C01"})
+
+        # Listado general y detalle de inscripción
+        listado = self.client.get("/api/inscripciones/")
+        self.assertEqual(listado.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(listado.data), 1)
+        self.assertEqual(
+            self.client.get("/api/inscripciones/002/C01/").data["curso_codigo"],
+            "C01",
+        )
+        self.assertEqual(
+            self.client.get("/api/inscripciones/002/NOEXISTE/").status_code,
+            status.HTTP_404_NOT_FOUND,
+        )
+
+        # Estado inválido rechazado
+        self.assertEqual(
+            self.client.patch("/api/inscripciones/002/C01/estado/", {"estado": "pausada"}).status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
+
+        # Notas fuera de rango o no numéricas rechazadas
+        for invalida in ("5.1", "-0.1", "abc"):
+            self.assertEqual(
+                self.client.post(
+                    "/api/inscripciones/002/C01/notas/",
+                    {"documento_profesor": "001", "valor": invalida},
+                ).status_code,
+                status.HTTP_400_BAD_REQUEST,
+            )
+
+        # Menos de 3 notas -> informe Pendiente; posición inexistente -> 400
+        self.client.post(
+            "/api/inscripciones/002/C01/notas/",
+            {"documento_profesor": "001", "valor": "4.5"},
+        )
+        self.assertEqual(
+            self.client.patch(
+                "/api/inscripciones/002/C01/notas/99/",
+                {"documento_profesor": "001", "valor": "4.0"},
+            ).status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
+        informes = self.client.get("/api/profesores/001/informes/")
+        self.assertEqual(informes.status_code, status.HTTP_200_OK)
+        self.assertEqual(informes.data[0]["resultado"], "Pendiente")
+        self.assertIsNone(informes.data[0]["promedio"])
+
+    def test_persona_abstracta_y_repositorios_aislados(self):
+        from modelos.persona import Persona
+
+        with self.assertRaises(TypeError):
+            Persona("Test", "100", 25)
+
+        repo_a = RepositorioEnMemoria()
+        repo_b = RepositorioEnMemoria()
+        repo_a.guardar("001", Profesor("Lina", "001", 32, "Ing", "P01", "Python"))
+        self.assertIsNotNone(repo_a.buscar("001"))
+        self.assertIsNone(repo_b.buscar("001"))
