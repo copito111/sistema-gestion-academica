@@ -21,6 +21,12 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ---
 
+## [0.2.2] - 2026-12-03
+
+### Cambiado
+
+- `README.md`: actualización completa del perfil del repositorio con la arquitectura actual (consola, base de datos MySQL/MariaDB y API REST Django), instrucciones de configuración de `.env` y tabla completa de endpoints `/api/`.
+
 ## [0.2.1] - 2026-12-03
 
 ### Corregido
