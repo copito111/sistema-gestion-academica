@@ -21,6 +21,13 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ---
 
+## [0.2.1] - 2026-12-03
+
+### Corregido
+
+- `base_datos/sistema-gestion-academico.sql`: uso de `REGEXP '[^[:space:]]'` en restricciones `CHECK` para compatibilidad con MariaDB (Laragon) y MySQL 8.4.
+- `base_datos/pruebas.sql`: manejo de códigos `3819, 4025` en `DECLARE CONTINUE HANDLER` para validar restricciones `CHECK` en MySQL 8.4 y MariaDB (35/35 comprobaciones aprobadas en vivo).
+
 ## [0.2.0] - 2026-12-03
 
 Integración de la base de datos MySQL 8.4, adaptadores SQL del dominio, API REST en Django/DRF y estandarización del flujo de trabajo (`develop` → `qa` → `main`).
