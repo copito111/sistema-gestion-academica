@@ -134,4 +134,5 @@ Esta tabla mantiene la trazabilidad de qué cambios han pasado entre las ramas p
 | 2026-11-26 | `main` (commit directo) | `99fb9cf` | Simplificación de `README.md` en `main` (sincronizado en `develop` mediante fast-forward). | Integrado |
 | 2026-12-03 | `main` → `qa` | Inicialización (`99fb9cf`) | Creación de la rama `qa` desde la línea base estable de `main` y limpieza de ramas `feature/*` ya fusionadas. | Integrado |
 | 2026-12-03 | `develop` → `qa` | PR `#10` (`92c3290`, `b041abd`, `6ab422c`) | Incorporación de documentación de flujo (`COMMITS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`), esquema MySQL (`base_datos/`) e integración de la API REST (`api_python/` + `almacenamiento/mysql.py`). | Integrado |
-| 2026-12-03 | `qa` → `main` | PR `#11` (siguiente) | Liberación tras validación completa en `qa` (incluyendo prueba en vivo con MySQL 8.4). | Pendiente |
+| 2026-12-03 | `develop` → `qa` | PR `#12` | Mejora en `GET /api/inscripciones/` (`listar_inscripciones()`), ampliación a 8 pruebas aisladas en `api/tests.py` y cierre de versión `0.2.0` en `CHANGELOG.md`. | Integrado |
+| 2026-12-03 | `qa` → `main` | PR `#11` (`v0.2.0`) | Liberación de la versión `0.2.0` tras validación aislada en `qa` (API REST, repositorios SQL, consola y documentación). | Integrado |

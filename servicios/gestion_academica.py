@@ -112,6 +112,9 @@ class GestionAcademica:
             if inscripcion.curso.codigo == curso.codigo
         )
 
+    def listar_inscripciones(self) -> tuple[Inscripcion, ...]:
+        return self.__inscripciones.listar()
+
     def registrar_nota(self, documento_profesor, documento_aprendiz, codigo_curso, valor) -> None:
         inscripcion = self.__inscripcion_editable(documento_profesor, documento_aprendiz, codigo_curso)
         inscripcion.registrar_nota(valor)
