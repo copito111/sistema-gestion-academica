@@ -137,3 +137,4 @@ Esta tabla mantiene la trazabilidad de qué cambios han pasado entre las ramas p
 | 2026-12-03 | `develop` → `qa` | PR `#12` | Mejora en `GET /api/inscripciones/` (`listar_inscripciones()`), ampliación a 8 pruebas aisladas en `api/tests.py` y cierre de versión `0.2.0` en `CHANGELOG.md`. | Integrado |
 | 2026-12-03 | `qa` → `main` | PR `#11`, PR `#13` (`v0.2.0`) | Liberación de la versión `0.2.0` tras validación aislada en `qa` (API REST, repositorios SQL, consola y documentación). | Integrado |
 | 2026-12-03 | `develop` → `qa` → `main` | PR `#14`, PR `#15` (`v0.2.1`) | Compatibilidad SQL de `sistema-gestion-academico.sql` y `pruebas.sql` con MariaDB/MySQL y validación en vivo (`35` pruebas SQL y API REST contra `127.0.0.1:3307`). | Integrado |
+| 2026-12-03 | `develop` → `qa` → `main` | PR `#16`, PR `#17` (`v0.2.2`) | Actualización de `README.md` y metadatos del repositorio con la documentación completa de API REST, BD y flujo de trabajo. | Integrado |
