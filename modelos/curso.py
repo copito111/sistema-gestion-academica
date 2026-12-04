@@ -34,6 +34,22 @@ class Curso:
         return self.__nombre
 
     @property
+    def descripcion(self) -> str:
+        return self.__descripcion
+
+    @property
+    def horas(self) -> int:
+        return self.__horas
+
+    @property
+    def modalidad(self) -> str:
+        return self.__modalidad
+
+    @property
+    def modalidad_nombre(self) -> str:
+        return MODALIDADES[self.__modalidad]
+
+    @property
     def profesor(self) -> Profesor:
         return self.__profesor
 
