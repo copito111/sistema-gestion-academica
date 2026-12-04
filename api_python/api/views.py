@@ -192,13 +192,7 @@ def curso_inscripciones(request, codigo: str):
 def inscripciones_coleccion(request):
     gestion = crear_gestion_academica()
     if request.method == "GET":
-        # Reutiliza el listado completo del repositorio mediante cursos o directo si no hay filtro.
-        inscripciones = tuple(
-            inscripcion
-            for curso in gestion.listar_cursos()
-            for inscripcion in gestion.inscripciones_del_curso(curso.codigo)
-        )
-        return Response([serializar_inscripcion(i) for i in inscripciones])
+        return Response([serializar_inscripcion(i) for i in gestion.listar_inscripciones()])
 
     datos = validar_entrada(InscripcionInputSerializer, request.data)
     gestion.inscribir(datos["documento_aprendiz"], datos["codigo_curso"])
