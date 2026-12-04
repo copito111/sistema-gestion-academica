@@ -96,6 +96,7 @@ class GestionAcademica:
     ) -> None:
         inscripcion = self.buscar_inscripcion(documento_aprendiz, codigo_curso)
         inscripcion.cambiar_estado(estado)
+        self.__inscripciones.guardar((inscripcion.aprendiz.documento, inscripcion.curso.codigo), inscripcion)
 
     def inscripciones_del_aprendiz(self, documento: str) -> tuple[Inscripcion, ...]:
         aprendiz = self.buscar_aprendiz(documento)
@@ -114,10 +115,12 @@ class GestionAcademica:
     def registrar_nota(self, documento_profesor, documento_aprendiz, codigo_curso, valor) -> None:
         inscripcion = self.__inscripcion_editable(documento_profesor, documento_aprendiz, codigo_curso)
         inscripcion.registrar_nota(valor)
+        self.__inscripciones.guardar((inscripcion.aprendiz.documento, inscripcion.curso.codigo), inscripcion)
 
     def modificar_nota(self, documento_profesor, documento_aprendiz, codigo_curso, posicion, valor) -> None:
         inscripcion = self.__inscripcion_editable(documento_profesor, documento_aprendiz, codigo_curso)
         inscripcion.modificar_nota(posicion, valor)
+        self.__inscripciones.guardar((inscripcion.aprendiz.documento, inscripcion.curso.codigo), inscripcion)
 
     def consultar_notas(self, documento_profesor, documento_aprendiz, codigo_curso) -> tuple[Decimal, ...]:
         self.__verificar_profesor_del_curso(documento_profesor, codigo_curso)

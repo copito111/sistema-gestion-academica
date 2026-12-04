@@ -14,6 +14,14 @@ class Profesor(Persona):
     def codigo(self) -> str:
         return self.__codigo
 
+    @property
+    def profesion(self) -> str:
+        return self.__profesion
+
+    @property
+    def especialidad(self) -> str:
+        return self.__especialidad
+
     def obtener_rol(self) -> str:
         return "Profesor"
 
