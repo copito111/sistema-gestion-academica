@@ -8,8 +8,8 @@ CREATE TABLE persona (
     nombre VARCHAR(120) NOT NULL,
     edad INT UNSIGNED NOT NULL,
     PRIMARY KEY (documento, rol),
-    CONSTRAINT chk_persona_documento CHECK (REGEXP_LIKE(documento, '[^[:space:]]')),
-    CONSTRAINT chk_persona_nombre CHECK (REGEXP_LIKE(nombre, '[^[:space:]]')),
+    CONSTRAINT chk_persona_documento CHECK (documento REGEXP '[^[:space:]]'),
+    CONSTRAINT chk_persona_nombre CHECK (nombre REGEXP '[^[:space:]]'),
     CONSTRAINT chk_persona_edad CHECK (edad > 0),
     CONSTRAINT chk_persona_rol CHECK (rol IN ('profesor', 'aprendiz'))
 ) ENGINE=InnoDB;
@@ -24,9 +24,9 @@ CREATE TABLE profesor (
     CONSTRAINT uq_profesor_codigo UNIQUE (codigo),
     CONSTRAINT fk_profesor_persona FOREIGN KEY (documento, rol) REFERENCES persona (documento, rol),
     CONSTRAINT chk_profesor_rol CHECK (rol = 'profesor'),
-    CONSTRAINT chk_profesor_codigo CHECK (REGEXP_LIKE(codigo, '[^[:space:]]')),
-    CONSTRAINT chk_profesor_profesion CHECK (REGEXP_LIKE(profesion, '[^[:space:]]')),
-    CONSTRAINT chk_profesor_especialidad CHECK (REGEXP_LIKE(especialidad, '[^[:space:]]'))
+    CONSTRAINT chk_profesor_codigo CHECK (codigo REGEXP '[^[:space:]]'),
+    CONSTRAINT chk_profesor_profesion CHECK (profesion REGEXP '[^[:space:]]'),
+    CONSTRAINT chk_profesor_especialidad CHECK (especialidad REGEXP '[^[:space:]]')
 ) ENGINE=InnoDB;
 
 CREATE TABLE aprendiz (
@@ -36,7 +36,7 @@ CREATE TABLE aprendiz (
     PRIMARY KEY (documento),
     CONSTRAINT fk_aprendiz_persona FOREIGN KEY (documento, rol) REFERENCES persona (documento, rol),
     CONSTRAINT chk_aprendiz_rol CHECK (rol = 'aprendiz'),
-    CONSTRAINT chk_aprendiz_contacto CHECK (REGEXP_LIKE(contacto, '[^[:space:]]'))
+    CONSTRAINT chk_aprendiz_contacto CHECK (contacto REGEXP '[^[:space:]]')
 ) ENGINE=InnoDB;
 
 CREATE TABLE modalidad (
@@ -44,8 +44,8 @@ CREATE TABLE modalidad (
     nombre VARCHAR(80) NOT NULL,
     PRIMARY KEY (codigo),
     CONSTRAINT uq_modalidad_nombre UNIQUE (nombre),
-    CONSTRAINT chk_modalidad_codigo CHECK (REGEXP_LIKE(codigo, '[^[:space:]]')),
-    CONSTRAINT chk_modalidad_nombre CHECK (REGEXP_LIKE(nombre, '[^[:space:]]'))
+    CONSTRAINT chk_modalidad_codigo CHECK (codigo REGEXP '[^[:space:]]'),
+    CONSTRAINT chk_modalidad_nombre CHECK (nombre REGEXP '[^[:space:]]')
 ) ENGINE=InnoDB;
 
 INSERT INTO modalidad (codigo, nombre) VALUES
@@ -62,9 +62,9 @@ CREATE TABLE curso (
     PRIMARY KEY (codigo),
     CONSTRAINT fk_curso_modalidad FOREIGN KEY (modalidad_codigo) REFERENCES modalidad (codigo),
     CONSTRAINT fk_curso_profesor FOREIGN KEY (profesor_documento) REFERENCES profesor (documento),
-    CONSTRAINT chk_curso_codigo CHECK (REGEXP_LIKE(codigo, '[^[:space:]]')),
-    CONSTRAINT chk_curso_nombre CHECK (REGEXP_LIKE(nombre, '[^[:space:]]')),
-    CONSTRAINT chk_curso_descripcion CHECK (REGEXP_LIKE(descripcion, '[^[:space:]]')),
+    CONSTRAINT chk_curso_codigo CHECK (codigo REGEXP '[^[:space:]]'),
+    CONSTRAINT chk_curso_nombre CHECK (nombre REGEXP '[^[:space:]]'),
+    CONSTRAINT chk_curso_descripcion CHECK (descripcion REGEXP '[^[:space:]]'),
     CONSTRAINT chk_curso_horas CHECK (horas > 0)
 ) ENGINE=InnoDB;
 
