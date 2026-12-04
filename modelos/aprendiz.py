@@ -8,6 +8,10 @@ class Aprendiz(Persona):
             raise ValueError("El contacto es obligatorio.")
         self.__contacto = contacto.strip()
 
+    @property
+    def contacto(self) -> str:
+        return self.__contacto
+
     def obtener_rol(self) -> str:
         return "Aprendiz"
 

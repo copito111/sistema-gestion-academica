@@ -24,6 +24,15 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - `docs/COMMITS.md`: guía oficial de formato de commits (`tipo(alcance): descripción corta`).
 - `CHANGELOG.md`: registro histórico y continuo de cambios del aplicativo.
 - `CONTRIBUTING.md`: lineamientos de Pull Requests, flujo de ramas (`main`, `qa`, `develop`) y registro de cambios intercambiados por rama.
+- `base_datos/`: diseño relacional, diccionario de datos (`base-db.md`), esquema MySQL 8.4 (`sistema-gestion-academico.sql`) con triggers y vista `rendimiento_academico`, y pruebas SQL (`pruebas.sql`).
+- `almacenamiento/mysql.py`: adaptadores MySQL del contrato `Repositorio` para profesores, aprendices, cursos, inscripciones y calificaciones.
+- `api_python/`: API REST en Django + DRF integrada con `GestionAcademica`, `informes.py` y el esquema MySQL (`health`, `modalidades`, `profesores`, `aprendices`, `cursos`, `inscripciones`, `notas` e `informes`), junto con suite de pruebas en `api/tests.py`.
+
+### Cambiado
+
+- `modelos/` y `servicios/`: propiedades de solo lectura en `Profesor`, `Aprendiz` y `Curso`; reconstrucción hidratada en `Inscripcion`; persistencia de cambios de estado y notas desde `GestionAcademica` y estructuración reutilizable en `servicios/informes.py`.
+- `api_python/config/`: reemplazo de la plantilla `Producto`/PostgreSQL por configuración MySQL (`PyMySQL`) y rutas del dominio académico.
+- `README.md`: documentación de la fase de base de datos MySQL y ejecución de la API REST.
 
 ---
 

@@ -10,12 +10,21 @@ ESTADOS_INSCRIPCION = ("activa", "cancelada")
 
 
 class Inscripcion:
-    def __init__(self, aprendiz: Aprendiz, curso: Curso):
+    def __init__(
+        self,
+        aprendiz: Aprendiz,
+        curso: Curso,
+        fecha: date | None = None,
+        estado: str = "activa",
+        calificaciones: tuple[Calificacion, ...] | list[Calificacion] = (),
+    ):
+        if estado not in ESTADOS_INSCRIPCION:
+            raise ValueError("El estado debe ser activa o cancelada.")
         self.__aprendiz = aprendiz
         self.__curso = curso
-        self.__fecha = date.today()
-        self.__estado = "activa"
-        self.__calificaciones: list[Calificacion] = []
+        self.__fecha = fecha if fecha is not None else date.today()
+        self.__estado = estado
+        self.__calificaciones: list[Calificacion] = list(calificaciones)
 
     @property
     def aprendiz(self) -> Aprendiz:

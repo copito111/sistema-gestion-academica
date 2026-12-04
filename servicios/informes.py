@@ -13,16 +13,38 @@ def calcular_promedio(notas: tuple[Decimal, ...]) -> Decimal | None:
     return sum(notas) / len(notas)
 
 
-def resumen_academico(inscripcion: Inscripcion) -> str:
+def datos_resumen_academico(inscripcion: Inscripcion) -> dict:
+    """Construye los datos estructurados del rendimiento académico de una inscripción."""
     notas = inscripcion.notas
     promedio = calcular_promedio(notas)
+    if promedio is None:
+        resultado = "Pendiente"
+        promedio_redondeado = None
+    else:
+        resultado = "Aprobado" if promedio >= NOTA_APROBACION else "Reprobado"
+        promedio_redondeado = f"{promedio:.2f}"
+    return {
+        "aprendiz_documento": inscripcion.aprendiz.documento,
+        "aprendiz_nombre": inscripcion.aprendiz.nombre,
+        "curso_codigo": inscripcion.curso.codigo,
+        "curso_nombre": inscripcion.curso.nombre,
+        "estado": inscripcion.estado,
+        "cantidad_notas": len(notas),
+        "notas": [str(valor) for valor in notas],
+        "promedio": promedio_redondeado,
+        "resultado": resultado,
+    }
+
+
+def resumen_academico(inscripcion: Inscripcion) -> str:
+    datos = datos_resumen_academico(inscripcion)
+    notas = inscripcion.notas
     texto_notas = ", ".join(f"{posicion}) {valor}" for posicion, valor in enumerate(notas, 1))
     encabezado = (
-        f"{inscripcion.aprendiz.nombre} ({inscripcion.aprendiz.documento}) | "
-        f"{inscripcion.curso.nombre} ({inscripcion.curso.codigo}) | "
-        f"Inscripción {inscripcion.estado} | Notas {texto_notas or 'sin notas'}"
+        f"{datos['aprendiz_nombre']} ({datos['aprendiz_documento']}) | "
+        f"{datos['curso_nombre']} ({datos['curso_codigo']}) | "
+        f"Inscripción {datos['estado']} | Notas {texto_notas or 'sin notas'}"
     )
-    if promedio is None:
-        return f"{encabezado} | Pendiente"
-    resultado = "Aprobado" if promedio >= NOTA_APROBACION else "Reprobado"
-    return f"{encabezado} | Promedio {promedio:.2f} | {resultado}"
+    if datos["promedio"] is None:
+        return f"{encabezado} | {datos['resultado']}"
+    return f"{encabezado} | Promedio {datos['promedio']} | {datos['resultado']}"

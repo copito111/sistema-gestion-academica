@@ -133,4 +133,4 @@ Esta tabla mantiene la trazabilidad de qué cambios han pasado entre las ramas p
 | 2026-11-26 | `develop` → `main` | PR `#9` (`c03045e`) | Paso a `main` de las funcionalidades acumuladas en `develop` (inscripciones, calificaciones, informes y pruebas). | Integrado |
 | 2026-11-26 | `main` (commit directo) | `99fb9cf` | Simplificación de `README.md` en `main` (sincronizado en `develop` mediante fast-forward). | Integrado |
 | 2026-12-03 | `main` → `qa` | Inicialización (`99fb9cf`) | Creación de la rama `qa` desde la línea base estable de `main` y limpieza de ramas `feature/*` ya fusionadas. | Integrado |
-| 2026-12-03 | `develop` → `qa` (siguiente) | Commit en `develop` | Incorporación de `docs/COMMITS.md`, `CHANGELOG.md` y `CONTRIBUTING.md` para el flujo `develop` → `qa` → `main`. | Pendiente |
+| 2026-12-03 | `develop` → `qa` (siguiente) | `92c3290`, `b041abd` + API | Incorporación de documentación de flujo (`COMMITS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`), esquema MySQL (`base_datos/`) e integración de la API REST (`api_python/` + `almacenamiento/mysql.py`) listas para validación en `qa`. | Pendiente |
