@@ -74,7 +74,7 @@ BEGIN
 
     SET rechazo = FALSE;
     BEGIN
-        DECLARE CONTINUE HANDLER FOR 3819 SET rechazo = TRUE;
+        DECLARE CONTINUE HANDLER FOR 3819, 4025 SET rechazo = TRUE;
         INSERT INTO persona VALUES (' ', 'aprendiz', 'Prueba', 20);
     END;
     IF NOT rechazo THEN
@@ -84,7 +84,7 @@ BEGIN
 
     SET rechazo = FALSE;
     BEGIN
-        DECLARE CONTINUE HANDLER FOR 3819 SET rechazo = TRUE;
+        DECLARE CONTINUE HANDLER FOR 3819, 4025 SET rechazo = TRUE;
         INSERT INTO persona VALUES (doc_extra, 'aprendiz', 'Prueba', 0);
     END;
     IF NOT rechazo THEN
@@ -114,7 +114,7 @@ BEGIN
 
     SET rechazo = FALSE;
     BEGIN
-        DECLARE CONTINUE HANDLER FOR 3819 SET rechazo = TRUE;
+        DECLARE CONTINUE HANDLER FOR 3819, 4025 SET rechazo = TRUE;
         INSERT INTO aprendiz (documento, rol, contacto) VALUES (doc_extra, 'profesor', 'contacto');
     END;
     IF NOT rechazo THEN
@@ -124,7 +124,7 @@ BEGIN
 
     SET rechazo = FALSE;
     BEGIN
-        DECLARE CONTINUE HANDLER FOR 3819 SET rechazo = TRUE;
+        DECLARE CONTINUE HANDLER FOR 3819, 4025 SET rechazo = TRUE;
         INSERT INTO aprendiz (documento, contacto) VALUES (doc_extra, CHAR(9));
     END;
     IF NOT rechazo THEN
@@ -134,7 +134,7 @@ BEGIN
 
     SET rechazo = FALSE;
     BEGIN
-        DECLARE CONTINUE HANDLER FOR 3819 SET rechazo = TRUE;
+        DECLARE CONTINUE HANDLER FOR 3819, 4025 SET rechazo = TRUE;
         INSERT INTO curso VALUES (doc_faltante, 'Curso', 'Prueba', 0, '1', doc);
     END;
     IF NOT rechazo THEN
@@ -224,7 +224,7 @@ BEGIN
 
     SET rechazo = FALSE;
     BEGIN
-        DECLARE CONTINUE HANDLER FOR 3819 SET rechazo = TRUE;
+        DECLARE CONTINUE HANDLER FOR 3819, 4025 SET rechazo = TRUE;
         INSERT INTO calificacion VALUES (doc, doc, 3, -0.1);
     END;
     IF NOT rechazo THEN
@@ -234,7 +234,7 @@ BEGIN
 
     SET rechazo = FALSE;
     BEGIN
-        DECLARE CONTINUE HANDLER FOR 3819 SET rechazo = TRUE;
+        DECLARE CONTINUE HANDLER FOR 3819, 4025 SET rechazo = TRUE;
         INSERT INTO calificacion VALUES (doc, doc, 3, 5.1);
     END;
     IF NOT rechazo THEN
@@ -254,7 +254,7 @@ BEGIN
 
     SET rechazo = FALSE;
     BEGIN
-        DECLARE CONTINUE HANDLER FOR 3819 SET rechazo = TRUE;
+        DECLARE CONTINUE HANDLER FOR 3819, 4025 SET rechazo = TRUE;
         INSERT INTO calificacion VALUES (doc, doc, 0, 3);
     END;
     IF NOT rechazo THEN
